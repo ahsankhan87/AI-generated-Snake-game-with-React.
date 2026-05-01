@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "VT323", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "VT323", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes glitch-anim {
+  0%, 100% { transform: translate(0); text-shadow: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  20% { transform: translate(-2px, 2px); text-shadow: 2px 0px 0px #00ffff, -2px 0px 0px #ff00ff; clip-path: polygon(0 20%, 100% 20%, 100% 30%, 0 30%); }
+  40% { transform: translate(-2px, -2px); text-shadow: -2px 0px 0px #00ffff, 2px 0px 0px #ff00ff; clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); }
+  60% { transform: translate(2px, 2px); text-shadow: 2px 0px 0px #00ffff, -2px 0px 0px #ff00ff; clip-path: polygon(0 70%, 100% 70%, 100% 80%, 0 80%); }
+  80% { transform: translate(2px, -2px); text-shadow: -2px 0px 0px #00ffff, 2px 0px 0px #ff00ff; clip-path: polygon(0 10%, 100% 10%, 100% 15%, 0 15%); }
+}
+
+@keyframes screen-tear {
+  0%, 95% { transform: translate(0); filter: none; }
+  96% { transform: translate(-5px, 0) skewX(5deg); }
+  98% { transform: translate(5px, 0) skewX(-10deg); filter: drop-shadow(4px 0px #ff00ff) drop-shadow(-4px 0px #00ffff); }
+  99% { transform: translate(0) skewX(0); filter: invert(0.5); }
+  100% { transform: translate(0); filter: none; }
+}
+
+@keyframes static-noise {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -2%); }
+  20% { transform: translate(-4%, 2%); }
+  30% { transform: translate(2%, -4%); }
+  40% { transform: translate(-2%, 4%); }
+  50% { transform: translate(-4%, -2%); }
+  60% { transform: translate(4%, -4%); }
+  70% { transform: translate(2%, 2%); }
+  80% { transform: translate(-4%, 4%); }
+  90% { transform: translate(4%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+.screen-tear {
+  animation: screen-tear 5s infinite;
+}
+
+.static-noise-overlay {
+  position: absolute;
+  inset: -100%;
+  width: 300%;
+  height: 300%;
+  background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  opacity: 0.15;
+  pointer-events: none;
+  animation: static-noise 0.2s steps(2) infinite;
+  z-index: 50;
+  mix-blend-mode: screen;
+}
+
+body {
+  @apply bg-black text-white font-sans overflow-hidden select-none;
+}
